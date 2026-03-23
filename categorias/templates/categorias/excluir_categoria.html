@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>excluir categoria</h2>
+<p>tem certeza que deseja excluir a categoria:</p>
+<div class="alert alert-warning">
+    <strong>{{ categoria.titulo }}</strong>
+</div>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">confirmar exclusão</button>
+    <a href="{% url 'categorias:lista' %}" class="btn btn-secondary"> cancelar</a>
+</form>
+{% endblock %}

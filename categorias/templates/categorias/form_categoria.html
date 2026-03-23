@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>{{ titulo }}</h2>
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    {{form.as_p}}
+    <div class="mb-3">
+        <button type="submit" class="btn btn-success"> cancelar</button>
+        <a href="{% url 'categorias:lista' %}" class="btn btn-secondary">cancelar</a>
+
+    </div>
+</form>
+{% endblock %}

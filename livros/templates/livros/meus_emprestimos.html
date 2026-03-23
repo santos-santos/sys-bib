@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block titulo %}Meus Empréstimos{% endblock %}
+{% block conteudo %}
+<h2 class="mb-4">Meus Empréstimos</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Livro</th>
+            <th>Data Empréstimo</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for emprestimo in emprestimos %}
+        <tr>
+            <td>{{ emprestimo.livro.titulo }}</td>
+            <td>{{ emprestimo.data_emprestimo }}</td>
+            <td>
+                {% if emprestimo.ativo %}
+                <span class="badge bg-success">Emprestado</span>
+                {% else %}
+                <span class="badge bg-secondary">Devolvido</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if emprestimo.ativo %}
+                <a href="{% url 'livros:devolver' emprestimo.id %}" class="btn btn-sm btn-warning">Devolver</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">
+                Você não possui empréstimos.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

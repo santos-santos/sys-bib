@@ -1,0 +1,39 @@
+{% extends "base.html" %} {% block titulo %} Empréstimos {% endblock %}
+{% block conteundo %}
+<h2> Empréstimos</h2>
+<a href="{% url 'livros:emprestar' %}" class="btn btn-primary mb-3"> Novo Empréstimo</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>livro</th>
+            <th>cliente</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in emprestimos %}
+        <tr>
+            <td>{{e.livro}}</td>
+            <td>{{ e.cliente.get_full_name }}</td>
+            <td>{{ e.data_emprestimo }}</td>
+            <td>
+                {% if e.ativo %}
+                <span class="badge bg-warning"> Emprestado </span>
+                {% else %}
+                <span class="badge bg-succes"> Devolvido </span>
+                {% endif %}
+            </td>
+            <td>
+                {% if e.ativo %}
+                <a href="{% url 'livros:devolver' e.id %}" class="btn btn-sm btn-success"> Devolver</a>
+                {% endif %}
+            </td>
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+{% endblock %}

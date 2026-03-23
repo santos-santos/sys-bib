@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block titulo %} Pessoas {% endblock %}
+{% block conteudo %}
+<div class=" d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">lista de Pessoas</h2>
+    {% if user.is_authenticated %}
+    <div>
+        <a href="{% url 'autores:criar' %}" class="btn btn-primary"> +Pessoa</a>
+    </div>
+    {% endif %}
+</div>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text"
+                name="nome"
+                value="{{ request.GET.nome }}"
+                class="form-control"
+                placeholder="Busca por nome">
+    </div>
+    <div class="col-md-3">
+        <select name="tipo" class="form-select">
+            <option value="">Todos dos tipos</option>
+            {% for valor, label in autores.model.TIPO_USUARIO %}
+                <option value="{{ valor }}"
+                    {% if request.GET.tipo == valor %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}    
+        </select>
+    </div>
+<div class="col-md-2">
+     <button type="submit" class="btn btn-primary">
+        Filtrar
+     </button>
+    <a href="{% url 'autores:lista' %}" class="btn btn-secondary">
+        Limpar
+    </a>
+</div>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            {% if user.is_authenticated %}
+            <th class="text-end"> Ações</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for autor in autores %}
+        <tr>
+            <td>{{autor.username}}</td>
+            {% if user.is_authenticated %}
+            <td class="text-end">
+                <a href="{% url 'autores:editar' autor.pk %}" class="btn btn-sm btn-outline-secondary"> Editar </a>
+
+                <a href="{% url 'autores:excluir' autor.pk %}" class="btn btn-sm btn-outline-danger"> Excluir</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3"> Nenhuma Autor cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

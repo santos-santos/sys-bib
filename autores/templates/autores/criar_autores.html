@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<h2> Criar Livro </h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.as_p }}    
+    </div>
+    
+    <button type="submit" class="btn btn-danger">
+        Salvar
+    </button>
+    <a href="{% url 'autores:lista' %}"
+    class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
