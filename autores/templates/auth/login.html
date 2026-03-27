@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Login{% endblock %}
+{% block conteudo %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-3">Login</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn btn-primary w-100">
+                        Entrar
+                    </button>
+                </form>
+                <a href="{% url 'autores:cadastro' %}" class="d-block mt-3 text-center">
+                    Criar conta
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

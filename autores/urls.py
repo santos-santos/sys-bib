@@ -8,4 +8,5 @@ urlpatterns = [
     path('criar/', views.criar_autor, name='criar'),
     path('excluir/<int:pk>/', views.excluir_autor, name='excluir'),
     path('editar/<int:pk>/', views.editar_autor, name='editar'),
+    path('cadastro/', views.cadastro, name='cadastro'),
 ]

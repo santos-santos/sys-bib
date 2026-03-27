@@ -3,6 +3,13 @@ from django.contrib.auth.forms import UserCreationForm, UserChangeForm
 from .models import Autor
 from django.utils.text import slugify
 
+class CadastroForm(forms.ModelForm):
+     password = forms.CharField(widget=forms.PasswordInput)
+
+     class Meta:
+          model = Autor
+          fields = ["username", "first_name", "last_name", "email", "password"]
+
 class AutorCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = Autor

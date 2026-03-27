@@ -120,3 +120,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 AUTH_USER_MODEL = 'autores.Autor'
+
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = 'livros:home'
+LOGOUT_REDIRECT_URL = 'livros:home'

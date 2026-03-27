@@ -1,8 +1,9 @@
-
 from django.shortcuts import get_object_or_404, render, redirect
 from autores.models import Autor
-from .forms import AutorChangeForm, AutorCreationForm
+from .forms import AutorChangeForm, AutorCreationForm, CadastroForm
 from django.db.models import Q 
+from django.contrib.auth import login
+
 
 #CRUD = Consultar + R de Leitura + U de Updade + D de delete
 def excluir_autor(request, pk):
@@ -82,3 +83,17 @@ def criar_autor(request):
     return render(request, 'autores/criar_autores.html', {
         'form': form, 'titulo': 'cadastro de pessoa'
     })
+def cadastro(request):
+    if request.method == "POST":
+        form = CadastroForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.set_password(form.cleaned_data["password"])
+            user.tipo_usuario = "cliente"
+            user.save()
+            login(request, user)
+            return redirect("livros:home")
+    else:
+        form = CadastroForm()
+        return render(request, "auth/cadastro.html", {"form": form})
+        
